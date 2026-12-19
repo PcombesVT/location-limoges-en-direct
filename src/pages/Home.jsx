@@ -6,6 +6,11 @@ import { sanityClient, urlFor } from '../sanity/client';
 export function Home() {
   const [apartments, setApartments] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [showGreeting, setShowGreeting] = useState(true);
+
+  useEffect(() => {
+    try { if (localStorage.getItem('xmasGreeting2026') === '1') setShowGreeting(false); } catch (e) {}
+  }, []);
 
   useEffect(() => {
     sanityClient.fetch(`*[_type == "appartement" && published == true] | order(_createdAt desc)`).then((data) => {
@@ -89,6 +94,19 @@ export function Home() {
           </div>
         </div>
       </header>
+
+      {showGreeting && (
+        <div style={{ background: '#6366F1', color: '#fff', position: 'relative', padding: '16px 48px' }}>
+          <div style={{ maxWidth: '900px', margin: '0 auto', display: 'flex', alignItems: 'center', gap: '16px', justifyContent: 'center', flexWrap: 'wrap' }}>
+            <span style={{ flex: '0 0 auto', width: '44px', height: '44px', borderRadius: '12px', background: 'rgba(255,255,255,.18)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: '22px' }}>🎄</span>
+            <div>
+              <div style={{ fontSize: '16px', fontWeight: 700, lineHeight: 1.3 }}>Belles fêtes de fin d'année !</div>
+              <div style={{ fontSize: '14px', lineHeight: 1.5, opacity: 0.95 }}>Toute l'équipe vous souhaite d'excellentes fêtes de fin d'année.</div>
+            </div>
+          </div>
+          <button type="button" aria-label="Fermer le message" onClick={() => { try { localStorage.setItem('xmasGreeting2026', '1'); } catch (e) {} setShowGreeting(false); }} style={{ position: 'absolute', top: '12px', right: '14px', background: 'transparent', border: 0, color: '#fff', fontSize: '24px', lineHeight: 1, cursor: 'pointer', padding: '4px 8px', opacity: 0.9 }}>×</button>
+        </div>
+      )}
 
       <main className="container" id="appartements" style={{ paddingBottom: '80px' }}>
         
