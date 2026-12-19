@@ -101,7 +101,7 @@ export function Home() {
             <span style={{ flex: '0 0 auto', width: '44px', height: '44px', borderRadius: '12px', background: 'rgba(255,255,255,.18)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: '22px' }}>🎄</span>
             <div>
               <div style={{ fontSize: '16px', fontWeight: 700, lineHeight: 1.3 }}>Belles fêtes de fin d'année !</div>
-              <div style={{ fontSize: '14px', lineHeight: 1.5, opacity: 0.95 }}>Toute l'équipe vous souhaite d'excellentes fêtes de fin d'année.</div>
+              <div style={{ fontSize: '14px', lineHeight: 1.5, opacity: 0.95 }}>Nous vous souhaitons d'excellentes fêtes de fin d'année.</div>
             </div>
           </div>
           <button type="button" aria-label="Fermer le message" onClick={() => { try { localStorage.setItem('xmasGreeting2026', '1'); } catch (e) {} setShowGreeting(false); }} style={{ position: 'absolute', top: '12px', right: '14px', background: 'transparent', border: 0, color: '#fff', fontSize: '24px', lineHeight: 1, cursor: 'pointer', padding: '4px 8px', opacity: 0.9 }}>×</button>
